@@ -1,6 +1,89 @@
-__pycache__/
-*.pyc
-.DS_Store
+# ============================================================================
+# .gitignore - Organizador Inteligente de Tareas
+# Proyecto Híbrido: Programación Funcional (Rust/Python) + React + Electron + Node.js
+# ============================================================================
+
+# --- Dependencias y Gestores de Paquetes ---
 node_modules/
+.pnpm-store/
+.npm/
+
+# --- Compilación y Salidas de Build (Vite, React, Electron) ---
 dist/
+dist-ssr/
+out/
+build/
+release/
+.vite/
+*.builder-effective-config.yaml
+
+# --- Empaquetado Desktop (Binarios e Instaladores) ---
+*.exe
+*.dmg
+*.AppImage
+*.deb
+*.rpm
+*.blockmap
+
+# --- Logs y Diagnósticos ---
 *.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# --- Variables de Entorno y Credenciales ---
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# --- Python (__pycache__, entornos virtuales, tests) ---
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.venv/
+venv/
+env/
+ENV/
+
+# --- Rust (Cargo y temporales) ---
+target/
+**/*.rs.bk
+
+# --- Entornos de Desarrollo e IDEs ---
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+
+# --- Archivos del Sistema Operativo ---
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# --- Temporales y Respaldos ---
+*.tmp
+*.bak
+*~
