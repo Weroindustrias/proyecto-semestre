@@ -61,7 +61,6 @@ proyecto semestre/
 │
 └── docs/                          # Documentación Técnica y Pedagógica Complementaria
     ├── explicacion_codigo.md      # Análisis pedagógico del código
-    ├── proyecto parcial.md        # Propuesta parcial original en Rust
     └── resumen_cambios_proyecto.md# Bitácora detallada de cambios
 ```
 
@@ -298,7 +297,6 @@ cargo test
 
 * 📘 [Explicación del Código y Guía Pedagógica](./docs/explicacion_codigo.md): Explicación línea por línea del porqué estructural del software y sus fórmulas.
 * 📝 [Bitácora y Resumen de Cambios](./docs/resumen_cambios_proyecto.md): Evolución cronológica del proyecto.
-* 📋 [Propuesta de Proyecto Parcial](./docs/proyecto%20parcial.md): Documento original con especificación técnica en Rust.
 
 ---
 
