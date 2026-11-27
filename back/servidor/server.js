@@ -4,7 +4,7 @@ const path = require('path');
 const motor = require('./motor');
 
 const PORT = process.env.PORT || 3000;
-const ROOT_DIR = path.join(__dirname, '..');
+const ROOT_DIR = path.join(__dirname, '..', '..');
 const DATA_FILE = path.join(__dirname, 'tareas_db.json');
 
 // Inicializar almacén persistente si no existe
@@ -172,7 +172,7 @@ const server = http.createServer((req, res) => {
     // ========================================================================
     // SERVIDOR DE ARCHIVOS ESTÁTICOS (WEB APP)
     // ========================================================================
-    let filePath = pathname === '/' ? path.join(ROOT_DIR, 'fron', 'index.html') : path.join(ROOT_DIR, pathname);
+    let filePath = pathname === '/' ? path.join(ROOT_DIR, 'fron', 'index_vanilla.html') : path.join(ROOT_DIR, pathname);
 
     // Si la ruta no tiene extensión y no existe, buscar en fron/
     if (!fs.existsSync(filePath)) {

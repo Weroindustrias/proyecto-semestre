@@ -1,17 +1,17 @@
 import React, { useState } from 'react';
-import { calcularRacha, generarMapaCalorHTML } from '../../../back/dominio2_estadis/rachaMapa.js';
-import { DEFINICION_LOGROS, actualizarLogrosDesbloqueados } from '../../../back/dominio2_estadis/logros.js';
-import { calcularComparacionMaterias, generarGraficaMateriasHTML } from '../../../back/dominio2_estadis/graficasEficiencia.js';
-import { MAESTROS } from '../../../back/dominio1/maestros.js';
+import { calcularRacha, generarMapaCalorHTML } from '../../../back/estadisticas/rachaMapa.js';
+import { DEFINICION_LOGROS, actualizarLogrosDesbloqueados } from '../../../back/estadisticas/logros.js';
+import { calcularComparacionMaterias, generarGraficaMateriasHTML } from '../../../back/estadisticas/graficasEficiencia.js';
+import { MAESTROS } from '../../../back/tareas/maestros.js';
 
-export const ModalHorasRealizadas = ({ 
-    isOpen, 
-    completadas = [], 
-    metricas, 
-    onCerrar, 
-    onRestaurar, 
-    onEliminarCompletada, 
-    onLimpiarHistorial 
+export const ModalHorasRealizadas = ({
+    isOpen,
+    completadas = [],
+    metricas,
+    onCerrar,
+    onRestaurar,
+    onEliminarCompletada,
+    onLimpiarHistorial
 }) => {
     const [tabActiva, setTabActiva] = useState('historial'); // 'historial' | 'analisis' | 'racha'
 
@@ -57,10 +57,10 @@ export const ModalHorasRealizadas = ({
                         <span className="stat-label">Tiempo Ahorrado (Antes)</span>
                     </div>
                     <div className="stat-card stat-enfoque">
-                        <span 
-                            className="stat-value" 
-                            style={{ 
-                                color: metricas.eficienciaGlobal > 0 ? 'var(--diff-baja)' : (metricas.eficienciaGlobal === 0 ? 'var(--accent-cyan)' : 'var(--diff-media)') 
+                        <span
+                            className="stat-value"
+                            style={{
+                                color: metricas.eficienciaGlobal > 0 ? 'var(--diff-baja)' : (metricas.eficienciaGlobal === 0 ? 'var(--accent-cyan)' : 'var(--diff-media)')
                             }}
                         >
                             {metricas.eficienciaGlobal > 0 ? `+${metricas.eficienciaGlobal}%` : `${metricas.eficienciaGlobal}%`}
@@ -70,23 +70,23 @@ export const ModalHorasRealizadas = ({
                 </div>
 
                 <div className="modal-tabs-nav">
-                    <button 
-                        type="button" 
-                        className={`modal-tab-btn ${tabActiva === 'historial' ? 'active' : ''}`} 
+                    <button
+                        type="button"
+                        className={`modal-tab-btn ${tabActiva === 'historial' ? 'active' : ''}`}
                         onClick={() => setTabActiva('historial')}
                     >
                         <span>🏆 Tareas Realizadas y Tiempo Dedicado</span>
                     </button>
-                    <button 
-                        type="button" 
-                        className={`modal-tab-btn ${tabActiva === 'analisis' ? 'active' : ''}`} 
+                    <button
+                        type="button"
+                        className={`modal-tab-btn ${tabActiva === 'analisis' ? 'active' : ''}`}
                         onClick={() => setTabActiva('analisis')}
                     >
                         <span>📈 Diagnóstico de Rendimiento</span>
                     </button>
-                    <button 
-                        type="button" 
-                        className={`modal-tab-btn ${tabActiva === 'racha' ? 'active' : ''}`} 
+                    <button
+                        type="button"
+                        className={`modal-tab-btn ${tabActiva === 'racha' ? 'active' : ''}`}
                         onClick={() => setTabActiva('racha')}
                     >
                         <span>🔥 Racha & Mapa de Enfoque</span>
@@ -110,11 +110,11 @@ export const ModalHorasRealizadas = ({
                                     </div>
                                 ) : (
                                     completadas.map(t => {
-                                        const ahorroTexto = t.minutosAhorrados > 0 
+                                        const ahorroTexto = t.minutosAhorrados > 0
                                             ? <span className="badge-saving">⚡ Ahorraste {t.minutosAhorrados} min (+{t.eficienciaPorcentaje}% enfoque)</span>
                                             : (t.minutosAhorrados === 0 ? <span className="badge-ontime">🎯 A tiempo exacto</span> : <span className="badge-extra-time">💪 +{Math.abs(t.minutosAhorrados)} min dedicados</span>);
 
-                                        const horasStr = t.minutosReales >= 60 
+                                        const horasStr = t.minutosReales >= 60
                                             ? `${Math.floor(t.minutosReales / 60)}h ${t.minutosReales % 60}m`
                                             : `${t.minutosReales} min`;
 
@@ -203,8 +203,8 @@ export const ModalHorasRealizadas = ({
                                     <h3 className="diagnostic-title">¿Cómo estás mejorando tu enfoque?</h3>
                                     <p className="diagnostic-text">{metricas.tendencia}</p>
                                     <div className="progress-bar-container">
-                                        <div 
-                                            className="progress-bar-fill" 
+                                        <div
+                                            className="progress-bar-fill"
                                             style={{ width: `${Math.min(100, Math.max(10, metricas.porcentajeAntesDeTiempo || 20))}%` }}
                                         />
                                     </div>

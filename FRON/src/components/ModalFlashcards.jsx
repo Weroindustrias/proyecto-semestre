@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { recolectarFlashcards } from '../../../back/dominio4_interfaz/flashcards.js';
+import { recolectarFlashcards } from '../../../back/interfaz/flashcards.js';
 
 export const ModalFlashcards = ({ 
     isOpen, 

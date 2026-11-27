@@ -2,12 +2,12 @@
   "name": "organizador-inteligente-tareas",
   "version": "1.0.0",
   "description": "Organizador Inteligente de Tareas con Motor Funcional, Pomodoro y Métricas - Desktop & Web App",
-  "main": "back/main.js",
+  "main": "back/desktop/main.js",
   "scripts": {
     "start": "electron .",
     "dev": "electron .",
-    "server": "node back/server.js",
-    "web": "node back/server.js",
+    "server": "node back/servidor/server.js",
+    "web": "node back/servidor/server.js",
     "pack": "electron-builder --dir",
     "dist": "electron-builder",
     "dist:win": "electron-builder --win portable"

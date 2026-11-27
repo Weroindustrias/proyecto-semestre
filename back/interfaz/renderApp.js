@@ -5,13 +5,13 @@
 // Estudiante: Melvin Jaeen García Camacho
 // ============================================================================
 
-import { procesarYPriorizar } from '../tareas.y.planificador/priorizacion.js';
-import { obtenerMateriasUnicas } from '../dominio2_estadis/metricas.js';
-import { analizarEnfoqueFuncional } from '../dominio2_estadis/analisisEnfoque.js';
-import { calcularRacha, generarMapaCalorHTML } from '../dominio2_estadis/rachaMapa.js';
-import { DEFINICION_LOGROS, actualizarLogrosDesbloqueados } from '../dominio2_estadis/logros.js';
-import { calcularComparacionMaterias, generarGraficaMateriasHTML } from '../dominio2_estadis/graficasEficiencia.js';
-import { MAESTROS } from '../tareas.y.planificador/maestros.js';
+import { procesarYPriorizar } from '../tareas/priorizacion.js';
+import { obtenerMateriasUnicas } from '../estadisticas/metricas.js';
+import { analizarEnfoqueFuncional } from '../estadisticas/analisisEnfoque.js';
+import { calcularRacha, generarMapaCalorHTML } from '../estadisticas/rachaMapa.js';
+import { DEFINICION_LOGROS, actualizarLogrosDesbloqueados } from '../estadisticas/logros.js';
+import { calcularComparacionMaterias, generarGraficaMateriasHTML } from '../estadisticas/graficasEficiencia.js';
+import { MAESTROS } from '../tareas/maestros.js';
 
 export const actualizarFiltroMaterias = (tareasState = [], tareasCompletadasState = []) => {
     const filterSelect = document.getElementById('filter-materia');

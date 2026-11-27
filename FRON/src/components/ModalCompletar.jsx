@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { obtenerMaestro } from '../../../back/dominio1/maestros.js';
+import { obtenerMaestro } from '../../../back/tareas/maestros.js';
 
 export const ModalCompletar = ({ 
     isOpen, 

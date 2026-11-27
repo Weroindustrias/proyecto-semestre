@@ -5,7 +5,7 @@
 // Estudiante: Melvin Jaeen García Camacho
 // ============================================================================
 
-import { obtenerMaestro } from '../tareas.y.planificador/maestros.js';
+import { obtenerMaestro } from '../tareas/maestros.js';
 
 export let tareaPendienteDeCompletar = null;
 

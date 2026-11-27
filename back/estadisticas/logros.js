@@ -7,7 +7,7 @@
 
 import { calcularRacha } from './rachaMapa.js';
 import { analizarEnfoqueFuncional } from './analisisEnfoque.js';
-import { mostrarNotificacionNavegador } from '../dominio3_pomodoro/notificaciones.js';
+import { mostrarNotificacionNavegador } from '../pomodoro/notificaciones.js';
 
 export const DEFINICION_LOGROS = [
     {

@@ -22,9 +22,12 @@ function createWindow() {
         show: false
     });
 
-    const indexPath = fs.existsSync(path.join(__dirname, 'fron', 'index.html'))
-        ? path.join(__dirname, 'fron', 'index.html')
-        : path.join(__dirname, '..', 'fron', 'index.html');
+    const posiblesRutas = [
+        path.join(__dirname, '..', '..', 'fron', 'index_vanilla.html'),
+        path.join(__dirname, '..', 'fron', 'index_vanilla.html'),
+        path.join(__dirname, 'fron', 'index_vanilla.html')
+    ];
+    const indexPath = posiblesRutas.find(ruta => fs.existsSync(ruta)) || path.join(__dirname, '..', '..', 'fron', 'index_vanilla.html');
     mainWindow.loadFile(indexPath);
 
     mainWindow.once('ready-to-show', () => {
@@ -61,9 +64,8 @@ app.on('window-all-closed', () => {
 });
 
 // Integrar el motor funcional de Node directamente en el proceso principal
-const motor = fs.existsSync(path.join(__dirname, 'motor.js'))
-    ? require('../backen/motor')
-    : require('./back/motor');
+const motorPath = path.join(__dirname, '..', 'servidor', 'motor.js');
+const motor = require(motorPath);
 
 // IPC Handlers para funciones del sistema nativo
 ipcMain.handle('app:get-version', () => app.getVersion());

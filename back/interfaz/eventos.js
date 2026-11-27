@@ -5,13 +5,13 @@
 // Estudiante: Melvin Jaeen García Camacho
 // ============================================================================
 
-import { solicitarPermisoNotificaciones } from '../ponmodoro/notificaciones.js';
+import { solicitarPermisoNotificaciones } from '../pomodoro/notificaciones.js';
 import {
     iniciarFaseEnfoque,
     reiniciarRondaEnfoque,
     pausarReanudarEnfoque,
     cancelarEnfoque
-} from '../ponmodoro/focusPomodoro.js';
+} from '../pomodoro/focusPomodoro.js';
 import {
     abrirModalHorasRealizadas,
     cerrarModalHorasRealizadas
@@ -24,7 +24,7 @@ import {
     actualizarFeedbackModal,
     cerrarModalCompletar
 } from './modalCompletar.js';
-import { mostrarPrediccionTiempo } from '../dominio2_estadis/prediccion.js';
+import { mostrarPrediccionTiempo } from '../estadisticas/prediccion.js';
 
 // Helpers funcionales para manipulación y registro de eventos
 const $ = (id) => document.getElementById(id);

@@ -5,10 +5,10 @@
 // ============================================================================
 
 // 1. DOMINIO 1: Tareas, Estado y Persistencia
-import { cargarTareas, cargarCompletadas, persistirEstado } from './dominio1/estado.js';
+import { cargarTareas, cargarCompletadas, persistirEstado } from './tareas/estado.js';
 
 // 2. DOMINIO 3: Pomodoro y Sesión de Enfoque
-import { focusSession, iniciarSesionEnfoque, cancelarEnfoque } from './dominio3_pomodoro/focusPomodoro.js';
+import { focusSession, iniciarSesionEnfoque, cancelarEnfoque } from './pomodoro/focusPomodoro.js';
 
 // 3. DOMINIO 4: Modales e Interfaz de Usuario
 import { 
@@ -16,11 +16,11 @@ import {
     abrirModalCompletar, 
     cerrarModalCompletar, 
     construirTareaCompletada 
-} from './dominio4_interfaz/modalCompletar.js';
-import { abrirModalHorasRealizadas, cerrarModalHorasRealizadas } from './dominio4_interfaz/modalesHoras.js';
-import { abrirModalFlashcards } from './dominio4_interfaz/flashcards.js';
-import { renderAppDeclarativo } from './dominio4_interfaz/renderApp.js';
-import { inicializarEventosUI } from './dominio4_interfaz/eventos.js';
+} from './interfaz/modalCompletar.js';
+import { abrirModalHorasRealizadas, cerrarModalHorasRealizadas } from './interfaz/modalesHoras.js';
+import { abrirModalFlashcards } from './interfaz/flashcards.js';
+import { renderAppDeclarativo } from './interfaz/renderApp.js';
+import { inicializarEventosUI } from './interfaz/eventos.js';
 
 // ============================================================================
 // ESTADO INMUTABLE Y CICLO DE RENDERIZADO

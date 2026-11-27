@@ -1,8 +1,8 @@
 import { useState, useEffect, useMemo } from 'react';
-import { cargarTareas, cargarCompletadas, persistirEstado } from '../../../back/dominio1/estado.js';
-import { procesarYPriorizar } from '../../../back/dominio1/priorizacion.js';
-import { analizarEnfoqueFuncional } from '../../../back/dominio2_estadis/analisisEnfoque.js';
-import { obtenerMateriasUnicas } from '../../../back/dominio2_estadis/metricas.js';
+import { cargarTareas, cargarCompletadas, persistirEstado } from '../../../back/tareas/estado.js';
+import { procesarYPriorizar } from '../../../back/tareas/priorizacion.js';
+import { analizarEnfoqueFuncional } from '../../../back/estadisticas/analisisEnfoque.js';
+import { obtenerMateriasUnicas } from '../../../back/estadisticas/metricas.js';
 
 export const useTasks = () => {
     const [tareas, setTareas] = useState(() => cargarTareas());

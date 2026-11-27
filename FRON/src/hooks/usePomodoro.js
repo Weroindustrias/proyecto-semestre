@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
-import { reproducirAlarma, mostrarNotificacionNavegador, formatearTiempo } from '../../../back/dominio3_pomodoro/notificaciones.js';
-import { obtenerMaestro } from '../../../back/dominio1/maestros.js';
+import { reproducirAlarma, mostrarNotificacionNavegador, formatearTiempo } from '../../../back/pomodoro/notificaciones.js';
+import { obtenerMaestro } from '../../../back/tareas/maestros.js';
 
 export const usePomodoro = (onCompletarConTiempo) => {
     const [activa, setActiva] = useState(false);
