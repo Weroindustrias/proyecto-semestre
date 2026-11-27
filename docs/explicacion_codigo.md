@@ -87,24 +87,37 @@ Melvin, me preguntaste si es mejor en **Rust** o en **Sitio Web / Aplicación**,
 #### ✅ La Solución Ideal para tu Proyecto:
 Tu proyecto ahora cuenta con **Ambas Capas**:
 1. **El Motor en Rust / Python (`organizador_tareas.py` y `.rs`):** Demuestra ante el profesor tu dominio de estructuras algebraicas, pattern matching y funciones de orden superior puras.
-2. **La Interfaz Web Interactiva (`index.html`, `app.js`, `style.css`):** Le permite al usuario interactuar en tiempo real, escribir sus mensajes motivacionales y consultar sus horas realizadas con un clic.
+2. **La Interfaz Web Interactiva (`fron/index_vanilla.html`, `back/app.js`, `fron/style.css`):** Le permite al usuario interactuar en tiempo real, escribir sus mensajes motivacionales y consultar sus horas realizadas con un clic.
 
 ---
 
 ## 🖥️ 4. ¿Cómo ejecutar y ver tu programa funcionando?
 
-Tienes **dos formas sencillas** de abrir y usar tu aplicación:
+Tienes las siguientes opciones de ejecución según el entorno deseado:
 
-### Método 1: Servidor Local (Activo en vivo)
-1. El servidor local de Python ya se encuentra corriendo en segundo plano en el puerto 8080.
+### Método 1: Aplicación de Escritorio con Electron
+La aplicación cuenta con empaquetado nativo para escritorio:
+```powershell
+# Desde la raíz del proyecto en PowerShell
+$env:ELECTRON_RUN_AS_NODE = $null; npm start
+```
+
+### Método 2: Servidor Web Local (Node.js)
+El servidor HTTP nativo corre directamente con Node.js:
+1. Desde la terminal en la raíz del proyecto ejecuta:
+   ```bash
+   npm run server
+   ```
 2. Abre tu navegador favorito (Chrome, Edge, Firefox, Brave) e ingresa a:
-   👉 **`http://localhost:8080`**
+   👉 **`http://localhost:3000`**
 
-### Método 2: Abrir directamente el archivo HTML (Sin depender de ningún comando)
-1. Abre tu explorador de archivos de Windows y dirígete a la carpeta del proyecto:  
-   `c:\Users\melvi\Documents\antigravity\charming-borg\progrmacion_funcional\proyecto semestre\`
-2. Haz doble clic en el archivo [`index.html`](file:///c:/Users/melvi/Documents/antigravity/charming-borg/progrmacion_funcional/proyecto%20semestre/index.html).
-3. ¡Se abrirá inmediatamente en tu navegador con todas sus funciones activas!
+### Método 3: Abrir directamente el archivo HTML en el Navegador
+1. Abre tu explorador de archivos de Windows y dirígete a la carpeta `fron/`:  
+   `fron/index_vanilla.html`
+2. Haz doble clic en el archivo [`fron/index_vanilla.html`](../fron/index_vanilla.html).
+3. ¡Se abrirá inmediatamente en tu navegador con todas sus funciones activas (resguardando tipografías locales si no hay internet)!
+
+> **Nota sobre la versión React:** Si deseas probar la versión experimental en React (`fron/index.html` con `fron/src/`), inicia el servidor con `npm run server` y navega a `http://localhost:3000/index.html` (requiere internet para resolver los módulos en `esm.sh`).
 
 ---
 

@@ -6,8 +6,11 @@
   "scripts": {
     "start": "electron .",
     "dev": "electron .",
+    "test:js": "node --test \"Pruebas/*.test.js\"",
     "server": "node back/servidor/server.js",
     "web": "node back/servidor/server.js",
+    "react:dev": "vite fron",
+    "react:build": "vite build fron",
     "pack": "electron-builder --dir",
     "dist": "electron-builder",
     "dist:win": "electron-builder --win portable"
@@ -21,9 +24,15 @@
   ],
   "author": "Melvin Jaeen García Camacho",
   "license": "ISC",
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
   "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
     "electron": "^45.0.0",
-    "electron-builder": "^26.15.3"
+    "electron-builder": "^26.15.3",
+    "vite": "^6.0.0"
   },
   "build": {
     "appId": "com.udec.fime.organizadortareas",
@@ -32,10 +41,9 @@
       "output": "dist"
     },
     "files": [
-      "main.js",
-      "preload.js",
-      "fron/**/*",
-      "back/**/*"
+      "back/desktop/**",
+      "back/**",
+      "fron/**"
     ],
     "win": {
       "target": "portable"
