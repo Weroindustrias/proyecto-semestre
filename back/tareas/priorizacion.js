@@ -39,7 +39,7 @@ export const calcularPrioridad = (tarea) => {
  * @returns {string} Razón pedagógica
  */
 export const generarRazon = (tarea, score) => {
-    const horas = tarea.horasEstimadas ?? 2;
+    const horas = tarea.horasEstimadas || 2;
     if (tarea.diasRestantes <= 1) {
         return `URGENTE. Vence en menos de 24 horas y tiene dificultad ${tarea.dificultad}.`;
     } else if (score > 3.0) {
