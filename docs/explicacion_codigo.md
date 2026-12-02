@@ -86,7 +86,7 @@ Melvin, me preguntaste si es mejor en **Rust** o en **Sitio Web / Aplicación**,
 
 #### ✅ La Solución Ideal para tu Proyecto:
 Tu proyecto ahora cuenta con **Ambas Capas**:
-1. **El Motor en Rust / Python (`organizador_tareas.py` y `.rs`):** Demuestra ante el profesor tu dominio de estructuras algebraicas, pattern matching y funciones de orden superior puras.
+1. **El Motor en Rust / Python (`Pruebas/organizador_tareas.py` y `src/main.rs`):** Demuestra ante el profesor tu dominio de estructuras algebraicas, pattern matching y funciones de orden superior puras.
 2. **La Interfaz Web Interactiva (`fron/index_vanilla.html`, `back/app.js`, `fron/style.css`):** Le permite al usuario interactuar en tiempo real, escribir sus mensajes motivacionales y consultar sus horas realizadas con un clic.
 
 ---
@@ -117,7 +117,7 @@ El servidor HTTP nativo corre directamente con Node.js:
 2. Haz doble clic en el archivo [`fron/index_vanilla.html`](../fron/index_vanilla.html).
 3. ¡Se abrirá inmediatamente en tu navegador con todas sus funciones activas (resguardando tipografías locales si no hay internet)!
 
-> **Nota sobre la versión React:** Si deseas probar la versión experimental en React (`fron/index.html` con `fron/src/`), inicia el servidor con `npm run server` y navega a `http://localhost:3000/index.html` (requiere internet para resolver los módulos en `esm.sh`).
+> **Nota sobre la versión React:** Si deseas probar la versión en React (`fron/index.html` con `fron/src/`), puedes ejecutar `npm run react:dev` (`http://localhost:5173`) o iniciar el servidor con `npm run server` y navegar a `http://localhost:3000/index.html` (requiere internet para resolver los módulos en `esm.sh` y `unpkg`).
 
 ---
 
@@ -135,7 +135,7 @@ Melvin, en esta sesión hicimos varios cambios importantes que te explico uno po
 
 ---
 
-### ⏱️ A. Motor Pomodoro en `app.js` (La Gran Novedad)
+### ⏱️ A. Motor Pomodoro en `back/app.js` y `back/pomodoro/focusPomodoro.js` (La Gran Novedad)
 
 Antes el cronómetro era simplemente un **reloj que subía** (0, 1, 2, 3... segundos). Eso era un **cronómetro**, no un Pomodoro.
 
@@ -185,7 +185,7 @@ Se tocan dos beeps seguidos (880 Hz y 1046 Hz) para que sea una señal clara y a
 
 ---
 
-### 🎨 C. Cambios en `style.css` (Refactorización de Formato)
+### 🎨 C. Cambios en `fron/style.css` (Refactorización de Formato)
 
 Todos los cambios en CSS fueron **solo de formato** (cómo se escribe el código), **sin cambiar el comportamiento visual**. Se hizo para seguir las convenciones modernas de CSS:
 
@@ -252,9 +252,9 @@ if (focusSession.fase === 'enfoque') {
 
 Melvin, para asegurar la calidad de tu código aplicamos pruebas unitarias. Esto nos permite comprobar matemáticamente que las funciones hacen exactamente lo que prometen, ¡antes de siquiera abrir la aplicación!
 
-### 🐍 A. Las Pruebas en Python (`test_organizador.py`)
+### 🐍 A. Las Pruebas en Python (`Pruebas/test_organizador.py`)
 
-Usamos la librería estándar `unittest`. Escribimos 25 tests cubriendo el 100% de las funciones puras de nuestro motor funcional.
+Usamos la librería estándar `unittest`. Escribimos 38 tests cubriendo el 100% de las funciones puras de nuestro motor funcional.
 
 | Función | ¿Qué probamos? (Ejemplos) |
 |---------|----------------------------|
@@ -265,9 +265,9 @@ Usamos la librería estándar `unittest`. Escribimos 25 tests cubriendo el 100% 
 | `calcular_tiempo_total_estimado` | Probamos que el `reduce()` sume correctamente las horas, asumiendo 2 horas si el campo está vacío. |
 | `filtrar_por_dificultad` | Validamos que el `filter()` devuelva listas solo con la dificultad indicada. |
 
-### 🦀 B. Las Pruebas en Rust (`.rs`)
+### 🦀 B. Las Pruebas en Rust (`src/main.rs`)
 
 En Rust utilizamos el sistema integrado de testing `#[cfg(test)]`. 
-Al igual que en Python, creamos 12 pruebas divididas por cada función pura para verificar que el pattern matching, las matemáticas y el iterador pipeline se comporten perfectamente. 
+Al igual que en Python, creamos 17 pruebas (`cargo test`) divididas por cada función pura para verificar que el pattern matching, las matemáticas, el iterador pipeline, `fold` y `filter` se comporten perfectamente. 
 
 > **Analogía:** Hacer pruebas unitarias es como tener al profesor revisando cada pequeña función de tu examen por separado. Así, cuando entregas el proyecto completo, sabes que cada engranaje funciona a la perfección.

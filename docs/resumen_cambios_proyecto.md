@@ -7,7 +7,7 @@
 
 ---
 
-## 🛠️ 1. Correcciones y Mejoras en el Código Rust (`.rs`)
+## 🛠️ 1. Correcciones y Mejoras en el Código Rust (`src/main.rs`)
 
 ### ❌ Errores Identificados en el Código Anterior:
 1. **Sintaxis Incompleta en Firma de Función:** `pub fn nueva {` faltaba paréntesis de argumentos y tipo de retorno `-> Self`.
@@ -90,7 +90,7 @@
 ## 🧪 3. Sesión 30-Sep-2026: Cobertura de Pruebas Unitarias
 
 * **Python (`unittest`):** 38 pruebas unitarias formales divididas en 10 grupos temáticos en [`Pruebas/test_organizador.py`](../Pruebas/test_organizador.py), validando funciones puras, inmutabilidad y cálculo de score.
-* **Rust (`#[cfg(test)]`):** 12 pruebas unitarias en [`.rs`](../.rs) verificando pattern matching, pipelines con iteradores y evaluación funcional.
+* **Rust (`#[cfg(test)]`):** 17 pruebas unitarias en [`src/main.rs`](../src/main.rs) verificando pattern matching, pipelines con iteradores, `fold`, `filter` y evaluación funcional.
 
 ---
 
@@ -108,7 +108,7 @@
 | [`back/app.js`](../back/app.js) | ✅ Actualizado | Detección de entorno Electron vs Web, disparo de notificaciones de sistema operativo y tag dinámico. |
 | [`fron/index.html`](../fron/index.html) | ✅ Actualizado | Limpieza de referencias, enlace al script del backend y compatibilidad completa con navegador y ventana Electron. |
 | [`.gitignore`](../.gitignore) | ✅ Actualizado | Protección contra versionado de `node_modules/`, `dist/` y logs. |
-| [`docs/README.md`](../docs/README.md) | ✅ Actualizado | Guía paso a paso para ejecutar como Web App en navegador, Desktop App con Electron o Servidor Node. |
+| [`README.md`](../README.md) | ✅ Actualizado | Guía paso a paso para ejecutar como Web App en navegador, Desktop App con Electron o Servidor Node. |
 
 ---
 
@@ -118,7 +118,7 @@ Para contextualizar el grado de madurez del proyecto según los estándares de i
 
 | Componente | Nivel de Prototipo | TRL Estimado | Estado Actual | Justificación Técnica |
 |---|---|:---:|:---:|---|
-| **Motor Matemático en Rust (`.rs`)** | **Prototipo Funcional / Alfa** | TRL 4 | 🟢 Concluido | Modelo formal de evaluación matemática pura con 12 tests unitarios pasando, iteradores y pattern matching. |
+| **Motor Matemático en Rust (`src/main.rs`)** | **Prototipo Funcional / Alfa** | TRL 4 | 🟢 Concluido | Modelo formal de evaluación matemática pura con 17 tests unitarios, iteradores y pattern matching. |
 | **Suite de Pruebas en Python (`Pruebas/`)** | **Prototipo de Validación / Beta** | TRL 5 | 🟢 Concluido | 38 aserciones unitarias automatizadas que comprueban reproducibilidad y transparencia referencial del algoritmo. |
 | **Frontend Web Interactivo (`fron/`)** | **Prototipo Avanzado (Alta Fidelidad)** | TRL 6 | 🟢 Concluido | UI responsiva con modo claro/oscuro, Pomodoro activo, Web Audio API, persistencia en `localStorage` y modales dinámicos. |
 | **Backend & API REST Node.js (`back/servidor/`)** | **Prototipo Operativo (Beta)** | TRL 6 | 🟢 Concluido | Servidor HTTP nativo (`server.js`) con endpoints REST funcionales, persistencia JSON y exportación modular de funciones puras (`motor.js`). |
@@ -137,8 +137,8 @@ A continuación se detalla el commit estructurado con formato estándar (*Conven
 ```git
 commit: feat(core): migración completa a arquitectura híbrida con Electron y backend Node.js
 
-- Integración de Electron 45+:
-  * Configuración de back/desktop/main.js con ventana nativa de escritorio y preload.js con contextBridge seguro.
+- Integración de Electron 45+ (`^45.0.0`):
+  * Configuración de back/desktop/main.js con ventana nativa de escritorio y back/desktop/preload.js con contextBridge seguro.
   * Añadida compatibilidad con notificaciones del sistema operativo y detección de runtime.
   * Configurado empaquetador electron-builder para generar ejecutable portable de Windows.
 
@@ -150,7 +150,7 @@ commit: feat(core): migración completa a arquitectura híbrida con Electron y b
 - Frontend y Documentación:
   * Soporte dual operativo (ejecución directa en navegador, vía servidor Node o en ventana Electron).
   * Limpieza y organización de package.json en la raíz del repositorio.
-  * Actualización de docs/README.md y docs/resumen_cambios_proyecto.md con niveles de prototipo.
+  * Actualización de README.md y docs/resumen_cambios_proyecto.md con niveles de prototipo.
 ```
 
 
@@ -189,7 +189,7 @@ commit: feat(core): migración completa a arquitectura híbrida con Electron y b
 ## 🚀 8. Sesión 12-26 Noviembre 2026: Reestructuración Modular, Limpieza de Dependencias y Estabilidad Operativa
 
 ### 🎯 Objetivo de la Sesión
-Reorganizar la arquitectura de carpetas para eliminar la nomenclatura técnica prefijada (`dominio1`, `dominio2_estadis`, etc.) por nombres semánticos estandarizados (`tareas/`, `estadisticas/`, `pomodoro/`, `desktop/`, `servidor/`, `interfaz/`), corregir importaciones rotas, sanear los archivos `package.json` duplicados y asegurar la ejecución dual fluida tanto en **Electron (Desktop)** como en **Servidor Local Node.js (Web)**.
+Reorganizar la arquitectura de carpetas para reemplazar la nomenclatura técnica prefijada por dominios numerados por nombres semánticos estandarizados (`tareas/`, `estadisticas/`, `pomodoro/`, `desktop/`, `servidor/`, `interfaz/`), corregir importaciones rotas, sanear los archivos `package.json` duplicados y asegurar la ejecución dual fluida tanto en **Electron (Desktop)** como en **Servidor Local Node.js (Web)**.
 
 ### 📂 Nueva Estructura Semántica de Directorios en `back/`:
 
@@ -235,7 +235,7 @@ back/
      - `"web": "node back/servidor/server.js"`
 
 2. **Resolución de Rutas e Importaciones:**
-   - **Electron (`back/desktop/main.js`):** Se adaptó la resolución dinámica de ruta para cargar `fron/index_vanilla.html` correctamente sin depender de internet o CDN externas. Se corrigió la importación del motor hacia `back/servidor/motor.js`.
+   - **Electron (`back/desktop/main.js`):** Se adaptó la resolución dinámica de ruta para cargar `fron/index_vanilla.html` correctamente sin depender de CDN de frameworks JS externas. Se corrigió la importación del motor hacia `back/servidor/motor.js`.
    - **Servidor Web (`back/servidor/server.js`):** Se ajustó `ROOT_DIR` con `path.join(__dirname, '..', '..')` para que la raíz estática resuelva correctamente la carpeta `fron/` y sirva por defecto `index_vanilla.html`.
    - **Corrección de Erratas en Rutas:** Se reparó el typo `../ponmodoro/` por `../pomodoro/` en `back/interfaz/eventos.js` que impedía la activación de clics en la interfaz (modo oscuro, modales, flashcards).
    - **Sincronización en `fron/src/` y `back/app.js`:** Se actualizaron todas las rutas relativas en componentes React (`TaskForm.jsx`, `ModalCompletar.jsx`, `ModalHorasRealizadas.jsx`, `ModalFlashcards.jsx`) y hooks (`useTasks.js`, `usePomodoro.js`) para apuntar a la nueva estructura.
@@ -249,6 +249,9 @@ back/
 |---|---|---|
 | **Escritorio (Electron)** | `$env:ELECTRON_RUN_AS_NODE = $null; npm start` | Abre la ventana nativa de escritorio aislada con soporte de IPC. |
 | **Servidor Web (Local)** | `npm run server` | Inicia el servidor HTTP en `http://localhost:3000` con API REST y Web App. |
+| **Frontend React (Vite)** | `npm run react:dev` | Levanta el entorno React en `http://localhost:5173`. |
 | **Pruebas Unitarias Python** | `python Pruebas/test_organizador.py -v` | Ejecuta los 38 casos de prueba funcionales verificando transparencia referencial. |
+| **Pruebas Unitarias JS** | `npm run test:js` | Ejecuta las 10 pruebas unitarias con `node:test` sobre `back/tareas/priorizacion.js`. |
+| **Pruebas Unitarias Rust** | `cargo test` | Ejecuta las 17 pruebas nativas de `src/main.rs` (requiere Rust/Cargo instalado). |
 | **Generar Instalador Portable** | `npm run dist:win` | Construye el ejecutable `.exe` portable en la carpeta `dist/`. |
 
